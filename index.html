@@ -5,941 +5,449 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sisco Ask — Cloud Security · Code · Design</title>
 <meta name="description" content="Sisco Ask — aspiring Cloud Security Engineer. Building things, breaking things, securing things.">
-
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2308070b'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='sans-serif' font-size='38' fill='%238b5fc4'%3E%E2%99%83%3C/text%3E%3C/svg%3E">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
 <style>
-  :root{
-    --void:#08070b;
-    --panel:#120f18;
-    --panel-hi:#1b1624;
-    --line:#2a2334;
-    --violet:#8b5fc4;
-    --violet-deep:#4a2d6e;
-    --violet-dim:#3a2f4d;
-    --text:#ece8f0;
-    --text-muted:#9c94a8;
-    --text-faint:#5f5670;
-    --maxw:1120px;
-  }
+:root{--void:#08070b;--panel:#120f18;--panel-hi:#1b1624;--line:#2a2334;--violet:#8b5fc4;--violet-hi:#a077d6;--text:#ece8f0;--muted:#9c94a8;--faint:#5f5670;--maxw:1120px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--void);color:var(--text);font:16px/1.65 'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--violet);color:var(--void)}
+a{color:inherit}img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.glyph{font-family:-apple-system,"Segoe UI Symbol","Noto Sans Symbols",sans-serif}
+body::before{content:'';position:fixed;top:-20%;left:50%;transform:translateX(-50%);width:900px;height:900px;background:radial-gradient(circle,rgba(139,95,196,.10),transparent 70%);pointer-events:none;z-index:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+h1,h2,h3{font-family:'Hanken Grotesk',sans-serif;letter-spacing:-.015em}
+.mono{font-family:'JetBrains Mono',monospace}
+.eyebrow{font:11px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--violet);display:flex;align-items:center;gap:10px}
+.eyebrow::after{content:'';flex:1;height:1px;background:var(--line)}
 
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{ scroll-behavior:smooth; }
-  body{
-    background:var(--void);
-    color:var(--text);
-    font-family:'Inter', sans-serif;
-    font-size:16px;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
+/* progress + nav */
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--violet);z-index:99}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(8,7,11,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-mark{display:flex;align-items:center;gap:9px;text-decoration:none;font:700 1rem 'Hanken Grotesk',sans-serif;white-space:nowrap}
+.nav-mark .glyph{color:var(--violet);font-size:1.15rem}
+.nav-links{display:flex;gap:22px;font:11.5px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase}
+.nav-links a{text-decoration:none;color:var(--muted);transition:color .2s}
+.nav-links a:hover,.nav-links a.on{color:var(--violet)}
+@media(max-width:760px){.nav-links{display:none}}
+.nav-icons,.icon-row{display:flex;gap:8px;flex-wrap:wrap}
+.icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--muted);transition:.2s;flex-shrink:0}
+.icon-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
+.icon-btn .fill-icon{fill:currentColor;stroke:none}
+.icon-btn:hover{border-color:var(--violet);color:var(--violet);transform:translateY(-1px)}
+.icon-btn.lg{width:48px;height:48px;border-radius:10px}.icon-btn.lg svg{width:19px;height:19px}
 
-  ::selection{ background:var(--violet); color:var(--void); }
-  a{ color:inherit; }
-  img{ max-width:100%; display:block; }
-  :focus-visible{ outline:2px solid var(--violet); outline-offset:3px; }
+/* hero */
+.hero{padding:64px 0 72px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+@media(min-width:860px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:56px}}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.4rem);font-weight:700;line-height:1.12;margin:20px 0 18px}
+.hero h1 span{color:var(--violet)}
+.hero-sub{color:var(--muted);max-width:52ch;margin-bottom:28px}.hero-sub strong{color:var(--text)}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{font:12.5px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:13px 22px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;transition:.22s;border:1px solid var(--line)}
+.btn-primary{background:var(--violet);color:var(--void);border-color:var(--violet);font-weight:600}
+.btn-primary:hover{background:var(--violet-hi);transform:translateY(-1px)}
+.btn-ghost{color:var(--muted)}.btn-ghost:hover{color:var(--text);border-color:var(--violet)}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font:11px 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:.06em}
+.status i{width:7px;height:7px;border-radius:50%;background:#5fd08a;box-shadow:0 0 0 0 rgba(95,208,138,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(95,208,138,0)}100%{box-shadow:0 0 0 0 rgba(95,208,138,0)}}
+.hero-portrait{position:relative;aspect-ratio:1;max-width:420px;margin:0 auto;border-radius:18px;overflow:hidden}
+.hero-portrait img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(circle at 50% 42%,#000 58%,transparent 92%);mask-image:radial-gradient(circle at 50% 42%,#000 58%,transparent 92%)}
+.hero-portrait::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 90px 20px rgba(8,7,11,.9);pointer-events:none}
 
-  .glyph{
-    font-family:-apple-system, "Segoe UI Symbol", "Noto Sans Symbols", sans-serif;
-  }
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--void);padding:22px 24px}
+.stat b{display:block;font:700 1.9rem 'Hanken Grotesk',sans-serif;color:var(--text)}
+.stat span{font:10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 
-  /* ambient violet glow, from the portrait's own palette */
-  body::before{
-    content:'';
-    position:fixed;
-    top:-20%; left:50%;
-    transform:translateX(-50%);
-    width:900px; height:900px;
-    background:radial-gradient(circle, rgba(139,95,196,0.10), transparent 70%);
-    pointer-events:none;
-    z-index:0;
-  }
+/* sections */
+.section{padding:76px 0;border-bottom:1px solid var(--line)}
+.section-head{margin-bottom:36px}
+.section-head h2{font-size:clamp(1.5rem,3vw,2rem);margin-top:14px}
+.section-head p.lead{color:var(--muted);max-width:60ch;margin-top:8px}
+.about-name{font:12px 'JetBrains Mono',monospace;color:var(--faint);margin-top:10px}
+.about-body{display:grid;gap:28px}
+@media(min-width:760px){.about-body{grid-template-columns:1.4fr 1fr;gap:56px}}
+.about-body p{color:var(--muted);margin-bottom:16px;max-width:58ch}.about-body strong{color:var(--text)}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);color:var(--muted);font:12.5px 'JetBrains Mono',monospace}
+.fact:last-child{border-bottom:1px solid var(--line)}.fact span:last-child{color:var(--text);text-align:right}
 
-  .wrap{
-    max-width:var(--maxw);
-    margin:0 auto;
-    padding:0 24px;
-  }
+/* skills */
+.skill-groups{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+@media(min-width:640px){.skill-groups{grid-template-columns:1fr 1fr}}
+.skill-card{background:var(--void);padding:26px}
+.skill-card h3{font:500 11.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin-bottom:15px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:20px;transition:.2s}
+.chip:hover{border-color:var(--violet);color:var(--text)}
 
-  h1,h2,h3{
-    font-family:'Hanken Grotesk', sans-serif;
-    letter-spacing:-0.015em;
-  }
+/* flagships */
+.flagships{display:grid;gap:20px}
+@media(min-width:860px){.flagships{grid-template-columns:1fr 1fr}}
+.flag{position:relative;background:linear-gradient(160deg,var(--panel-hi),var(--panel));border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.flag:hover{border-color:var(--violet);transform:translateY(-3px)}
+.star{position:absolute;top:14px;left:14px;z-index:2;font:10.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;background:var(--void);border:1px solid var(--violet);color:var(--violet);padding:5px 11px;border-radius:20px}
+.shot{aspect-ratio:16/10;background:linear-gradient(135deg,var(--a),var(--b));display:flex;align-items:flex-end;overflow:hidden;position:relative}
+.shot::before{content:'';position:absolute;width:70%;aspect-ratio:1;right:-18%;top:-40%;border-radius:50%;background:var(--ac);opacity:.16;filter:blur(2px);transition:transform .6s}
+.shot::after{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--ac) 1px,transparent 1px),linear-gradient(90deg,var(--ac) 1px,transparent 1px);background-size:28px 28px;opacity:.07}
+.flag:hover .shot::before,.proj:hover .shot::before{transform:scale(1.25) translate(-6%,6%)}
+.cover{position:relative;z-index:1;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.cover b{font:800 clamp(1.3rem,2.6vw,1.9rem) 'Hanken Grotesk',sans-serif;letter-spacing:-.02em;color:var(--ac);line-height:1.05}
+.cover small{font:10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--ac);opacity:.7}
+.flag-body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.flag-body h3{font-size:1.4rem}
+.flag-body p{color:var(--muted);font-size:.95rem}
+.tags{font:10.5px 'JetBrains Mono',monospace;color:var(--faint);letter-spacing:.04em;text-transform:uppercase}
+.links{display:flex;gap:16px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.links a{font:12px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--violet);text-decoration:none}
+.links a:hover{color:var(--violet-hi)}
 
-  .eyebrow{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.16em;
-    text-transform:uppercase;
-    color:var(--violet);
-    display:flex;
-    align-items:center;
-    gap:10px;
-  }
-  .eyebrow .glyph{ font-size:13px; }
-  .eyebrow::after{
-    content:'';
-    flex:1;
-    height:1px;
-    background:var(--line);
-  }
+/* filter + grid */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:44px 0 20px}
+.filters button{font:11.5px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--muted);border:1px solid var(--line);padding:8px 14px;border-radius:20px;cursor:pointer;transition:.2s}
+.filters button:hover{border-color:var(--violet);color:var(--text)}
+.filters button.on{background:var(--violet);border-color:var(--violet);color:var(--void);font-weight:600}
+.proj-grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.proj-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.proj-grid{grid-template-columns:repeat(3,1fr)}}
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.proj:hover{border-color:var(--violet);transform:translateY(-2px)}
+.proj.hide{display:none}
+.proj .shot{aspect-ratio:16/9}
+.proj-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.proj-body h3{font-size:1.05rem}
+.proj-body p{color:var(--muted);font-size:.88rem;line-height:1.55}
+.proj details{margin-top:4px}
+.proj summary{list-style:none;cursor:pointer;font:11px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--violet);display:inline-flex;gap:7px}
+.proj summary::-webkit-details-marker{display:none}
+.proj summary::before{content:'+'}.proj details[open] summary::before{content:'–'}
+.proj .cs{margin-top:10px;padding:14px;background:var(--void);border:1px solid var(--line);border-radius:8px;display:grid;gap:10px}
+.cs h4{font:10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+.cs p{font-size:.85rem}
 
-  /* ===== NAV ===== */
-  header.nav{
-    position:sticky;
-    top:0;
-    z-index:50;
-    background:rgba(8,7,11,0.82);
-    backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-inner{
-    max-width:var(--maxw);
-    margin:0 auto;
-    padding:14px 24px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:16px;
-  }
-  .nav-mark{
-    display:flex;
-    align-items:center;
-    gap:9px;
-    text-decoration:none;
-    font-family:'Hanken Grotesk', sans-serif;
-    font-weight:700;
-    font-size:1rem;
-    letter-spacing:0.01em;
-    white-space:nowrap;
-  }
-  .nav-mark .glyph{
-    color:var(--violet);
-    font-size:1.15rem;
-  }
+/* plates */
+.plate-grid{columns:2;column-gap:14px}
+@media(min-width:760px){.plate-grid{columns:3}}
+.plate{break-inside:avoid;margin-bottom:14px;cursor:zoom-in;display:block;background:none;border:0;width:100%;text-align:left;color:inherit}
+.plate-frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);transition:border-color .25s}
+.plate:hover .plate-frame{border-color:var(--violet)}
+.plate-frame img{width:100%;height:auto;transition:transform .35s}
+.plate:hover img{transform:scale(1.035)}
+.plate-caption{font:10.5px 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--faint);padding:8px 2px 0}
+.campaign{column-span:all;margin-bottom:14px}
+.subhead{font:11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:40px 0 16px}
+.subhead:first-of-type{margin-top:0}
 
-  .nav-links{
-    display:flex;
-    gap:22px;
-    font-family:'JetBrains Mono', monospace;
-    font-size:11.5px;
-    letter-spacing:0.05em;
-    text-transform:uppercase;
-  }
-  .nav-links a{
-    text-decoration:none;
-    color:var(--text-muted);
-    transition:color 0.2s ease;
-  }
-  .nav-links a:hover{ color:var(--violet); }
-  @media (max-width:760px){ .nav-links{ display:none; } }
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(8,7,11,.94);display:none;align-items:center;justify-content:center;z-index:100;padding:24px;flex-direction:column;gap:12px;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-height:84vh;max-width:100%;border-radius:10px;border:1px solid var(--line)}
+#lb span{font:11px 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:.06em}
 
-  .nav-icons{
-    display:flex;
-    gap:8px;
-    flex-shrink:0;
-  }
-  .icon-btn{
-    width:36px; height:36px;
-    border:1px solid var(--line);
-    border-radius:8px;
-    display:flex; align-items:center; justify-content:center;
-    text-decoration:none;
-    color:var(--text-muted);
-    transition:all 0.2s ease;
-    flex-shrink:0;
-  }
-  .icon-btn svg{ width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.8; }
-  .icon-btn .fill-icon{ fill:currentColor; stroke:none; }
-  .icon-btn:hover{
-    border-color:var(--violet);
-    color:var(--violet);
-    transform:translateY(-1px);
-  }
-  .icon-btn.lg{ width:48px; height:48px; border-radius:10px; }
-  .icon-btn.lg svg{ width:19px; height:19px; }
+/* contact */
+.contact-section{border-bottom:0;padding-bottom:80px}
+.contact-section h2{font-size:clamp(1.8rem,4vw,2.6rem);max-width:16ch;margin-bottom:28px}
+footer{padding:26px 0 40px;font:10.5px 'JetBrains Mono',monospace;letter-spacing:.05em;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
-  /* ===== HERO ===== */
-  .hero{
-    position:relative;
-    padding:64px 0 88px;
-    border-bottom:1px solid var(--line);
-  }
-  .hero-grid{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:40px;
-    align-items:center;
-  }
-  @media (min-width:860px){
-    .hero-grid{
-      grid-template-columns:1.15fr 0.85fr;
-      gap:56px;
-    }
-  }
-
-  .hero-copy{ position:relative; z-index:1; }
-
-  .hero h1{
-    font-size:clamp(2.1rem, 5.2vw, 3.4rem);
-    font-weight:700;
-    line-height:1.12;
-    margin:20px 0 18px 0;
-  }
-  .hero h1 span{ color:var(--violet); }
-
-  .hero-sub{
-    font-size:1.02rem;
-    color:var(--text-muted);
-    max-width:52ch;
-    margin-bottom:30px;
-  }
-  .hero-sub strong{ color:var(--text); font-weight:600; }
-
-  .hero-cta{ display:flex; gap:14px; flex-wrap:wrap; }
-  .btn{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12.5px;
-    letter-spacing:0.05em;
-    text-transform:uppercase;
-    text-decoration:none;
-    padding:13px 22px;
-    border-radius:8px;
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    transition:all 0.22s ease;
-    border:1px solid var(--line);
-  }
-  .btn-primary{
-    background:var(--violet);
-    color:var(--void);
-    border-color:var(--violet);
-    font-weight:600;
-  }
-  .btn-primary:hover{ background:#a077d6; border-color:#a077d6; transform:translateY(-1px); }
-  .btn-ghost{ color:var(--text-muted); background:transparent; }
-  .btn-ghost:hover{ color:var(--text); border-color:var(--violet); }
-
-  .hero-portrait{
-    position:relative;
-    aspect-ratio:1/1;
-    max-width:420px;
-    margin:0 auto;
-    border-radius:18px;
-    overflow:hidden;
-  }
-  .hero-portrait img{
-    width:100%; height:100%;
-    object-fit:cover;
-    -webkit-mask-image:radial-gradient(circle at 50% 42%, black 58%, transparent 92%);
-    mask-image:radial-gradient(circle at 50% 42%, black 58%, transparent 92%);
-  }
-  .hero-portrait::after{
-    content:'';
-    position:absolute; inset:0;
-    box-shadow:inset 0 0 90px 20px rgba(8,7,11,0.9);
-    pointer-events:none;
-  }
-
-  /* ===== SECTION SHELL ===== */
-  .section{ position:relative; padding:76px 0; border-bottom:1px solid var(--line); }
-  .section-head{ margin-bottom:36px; position:relative; }
-  .section-head h2{
-    font-size:clamp(1.5rem, 3vw, 2rem);
-    font-weight:700;
-    margin-top:14px;
-  }
-  .about-name{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    color:var(--text-faint);
-    letter-spacing:0.03em;
-    margin-top:10px;
-  }
-
-
-  /* ===== ABOUT ===== */
-  .about-body{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:28px;
-    position:relative;
-    z-index:1;
-  }
-  @media (min-width:760px){ .about-body{ grid-template-columns:1.4fr 1fr; gap:56px; } }
-  .about-body p{
-    font-size:1.02rem;
-    color:var(--text-muted);
-    margin-bottom:16px;
-    max-width:58ch;
-  }
-  .about-body p strong{ color:var(--text); font-weight:600; }
-
-  .fact-list{ font-family:'JetBrains Mono', monospace; font-size:12.5px; }
-  .fact{
-    display:flex; justify-content:space-between; gap:16px;
-    padding:12px 0; border-top:1px solid var(--line); color:var(--text-muted);
-  }
-  .fact:last-child{ border-bottom:1px solid var(--line); }
-  .fact span:last-child{ color:var(--text); text-align:right; }
-
-  /* ===== SKILLS ===== */
-  .skill-groups{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:1px;
-    background:var(--line);
-    border:1px solid var(--line);
-    border-radius:12px;
-    overflow:hidden;
-    position:relative; z-index:1;
-  }
-  @media (min-width:640px){ .skill-groups{ grid-template-columns:1fr 1fr; } }
-  .skill-card{ background:var(--void); padding:26px; }
-  .skill-card h3{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11.5px;
-    letter-spacing:0.12em;
-    text-transform:uppercase;
-    color:var(--violet);
-    font-weight:500;
-    margin-bottom:15px;
-  }
-  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
-  .chip{
-    font-size:13px;
-    color:var(--text-muted);
-    border:1px solid var(--line);
-    padding:6px 12px;
-    border-radius:20px;
-    transition:all 0.2s ease;
-  }
-  .chip:hover{ border-color:var(--violet); color:var(--text); }
-
-  /* ===== WORK ===== */
-  .track{ margin-bottom:52px; position:relative; z-index:1; }
-  .track:last-child{ margin-bottom:0; }
-  .track-label{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--text-faint);
-    margin-bottom:16px;
-    display:flex; align-items:center; gap:9px;
-  }
-  .track-label .glyph{ color:var(--violet); }
-
-  .case-list{
-    display:flex; flex-direction:column; gap:1px;
-    background:var(--line); border:1px solid var(--line);
-    border-radius:12px; overflow:hidden;
-  }
-  .case{
-    background:var(--void);
-    padding:22px 24px;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    text-decoration:none;
-    color:inherit;
-    transition:background 0.2s ease;
-  }
-  .case:hover{ background:var(--panel); }
-  .case-static:hover{ background:var(--void); }
-
-  .case-head{
-    display:flex;
-    align-items:baseline;
-    justify-content:space-between;
-    gap:16px;
-  }
-
-  .case-title{
-    font-family:'Hanken Grotesk', sans-serif;
-    font-size:1.1rem;
-    font-weight:700;
-  }
-
-  .case-arrow-link{
-    font-family:'JetBrains Mono', monospace;
-    font-size:13px;
-    color:var(--text-faint);
-    text-decoration:none;
-    white-space:nowrap;
-    transition:color 0.2s ease, transform 0.2s ease;
-    display:inline-block;
-  }
-  .case-arrow-link:hover{ color:var(--violet); transform:translateX(3px); }
-
-  .case-study{ margin-top:14px; }
-  .case-study summary{
-    list-style:none;
-    cursor:pointer;
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.06em;
-    text-transform:uppercase;
-    color:var(--violet);
-    display:inline-flex;
-    align-items:center;
-    gap:7px;
-    padding:4px 0;
-  }
-  .case-study summary::-webkit-details-marker{ display:none; }
-  .case-study summary::before{
-    content:'+';
-    font-size:14px;
-    line-height:1;
-  }
-  .case-study[open] summary::before{ content:'–'; }
-  .case-study[open] summary{ margin-bottom:6px; }
-
-  .case-study-body{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:18px;
-    padding:18px 20px;
-    margin-top:6px;
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:10px;
-  }
-  @media (min-width:640px){
-    .case-study-body{ grid-template-columns:1fr 1fr; }
-  }
-  .cs-block h4{
-    font-family:'JetBrains Mono', monospace;
-    font-size:10.5px;
-    letter-spacing:0.1em;
-    text-transform:uppercase;
-    color:var(--text-faint);
-    margin-bottom:7px;
-  }
-  .cs-block p{
-    font-size:0.9rem;
-    color:var(--text-muted);
-    line-height:1.6;
-  }
-  .cs-block.cs-full{ grid-column:1 / -1; }
-  .cs-stack{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    color:var(--violet);
-  }
-  .case-desc{ font-size:0.92rem; color:var(--text-muted); max-width:56ch; }
-  .case-tags{
-    font-family:'JetBrains Mono', monospace;
-    font-size:10.5px;
-    color:var(--text-faint);
-    margin-top:9px;
-    letter-spacing:0.03em;
-  }
-  .case-arrow{
-    font-family:'JetBrains Mono', monospace;
-    font-size:13px;
-    color:var(--text-faint);
-    transition:transform 0.2s ease, color 0.2s ease;
-    white-space:nowrap;
-  }
-  .case:hover .case-arrow{ color:var(--violet); transform:translateX(3px); }
-
-  /* ===== GRAPHICS PLATES ===== */
-  .plate-grid{
-    display:grid;
-    grid-template-columns:repeat(2, 1fr);
-    gap:14px;
-    position:relative; z-index:1;
-  }
-  @media (min-width:640px){ .plate-grid{ grid-template-columns:repeat(3, 1fr); } }
-  .plate{
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-  }
-  .plate-frame{
-    aspect-ratio:4/5;
-    border:1px solid var(--line);
-    border-radius:10px;
-    overflow:hidden;
-    background:var(--panel);
-  }
-  .plate-frame img{
-    width:100%; height:100%;
-    object-fit:cover;
-    transition:transform 0.35s ease;
-  }
-  .plate:hover .plate-frame img{ transform:scale(1.045); }
-  .plate-caption{
-    font-family:'JetBrains Mono', monospace;
-    font-size:10.5px;
-    letter-spacing:0.04em;
-    color:var(--text-faint);
-    text-align:center;
-  }
-  .plate-empty{
-    aspect-ratio:4/5;
-    border:1px dashed var(--line);
-    border-radius:10px;
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
-    color:var(--text-faint);
-    background:repeating-linear-gradient(135deg, transparent, transparent 11px, var(--panel) 11px, var(--panel) 12px);
-  }
-  .plate-empty .num{ font-family:'JetBrains Mono', monospace; font-size:11px; }
-  .plate-empty .lbl{ font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; }
-
-  /* ===== CONTACT ===== */
-  .contact-section{ border-bottom:none; padding-bottom:80px; }
-  .contact-inner{ position:relative; z-index:1; }
-  .contact-inner h2{
-    font-size:clamp(1.8rem, 4vw, 2.6rem);
-    font-weight:700;
-    max-width:16ch;
-    margin-bottom:28px;
-  }
-  .icon-row{ display:flex; gap:12px; flex-wrap:wrap; }
-
-  footer{
-    padding:26px 0 40px;
-    font-family:'JetBrains Mono', monospace;
-    font-size:10.5px;
-    letter-spacing:0.05em;
-    color:var(--text-faint);
-    display:flex;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:10px;
-  }
-
-  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.status i{animation:none}}
 </style>
 </head>
 <body>
-
+<div id="bar"></div>
 <header class="nav">
   <div class="nav-inner">
     <a href="#top" class="nav-mark"><span class="glyph">♃</span> SISCO ASK</a>
     <nav class="nav-links">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#work">Work</a>
-      <a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#graphics">Design</a><a href="#contact">Contact</a>
     </nav>
     <div class="nav-icons">
-      <a class="icon-btn" href="https://github.com/siscoask" target="_blank" rel="noopener" aria-label="GitHub">
-        <svg viewBox="0 0 24 24"><path class="fill-icon" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.76 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.05.78 2.12v3.14c0 .3.21.66.79.55A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-      </a>
-      <a class="icon-btn" href="https://x.com/siscoask" target="_blank" rel="noopener" aria-label="X">
-        <svg viewBox="0 0 24 24"><path class="fill-icon" d="M18.24 2H21.5l-7.3 8.34L22.8 22h-6.72l-5.26-6.87L4.75 22H1.48l7.8-8.92L1 2h6.88l4.76 6.3L18.24 2zm-1.18 18h1.8L7.03 3.9H5.1L17.06 20z"/></svg>
-      </a>
-      <a class="icon-btn" href="mailto:siscoask@gmail.com" aria-label="Email">
-        <svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 6.5 12 13l9.5-6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <a class="icon-btn" href="https://github.com/siscoask" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path class="fill-icon" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.76 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.05.78 2.12v3.14c0 .3.21.66.79.55A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg></a>
+      <a class="icon-btn" href="https://x.com/siscoask" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path class="fill-icon" d="M18.24 2H21.5l-7.3 8.34L22.8 22h-6.72l-5.26-6.87L4.75 22H1.48l7.8-8.92L1 2h6.88l4.76 6.3L18.24 2zm-1.18 18h1.8L7.03 3.9H5.1L17.06 20z"/></svg></a>
+      <a class="icon-btn" href="mailto:siscoask@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 6.5 12 13l9.5-6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
 </header>
 
 <main id="top">
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="glyph">♃</span> CLOUD SECURITY · CODE · AI · DESIGN</p>
-        <h1>Building things. Breaking things.<br><span>Securing</span> things.</h1>
-        <p class="hero-sub">
-          I'm <strong>Sisco Ask</strong>, an aspiring Cloud Security Engineer working across code, AI and design. I ship real products, then go find the ways they'd break.
-        </p>
-        <div class="hero-cta">
-          <a href="#work" class="btn btn-primary">View the work</a>
-          <a href="mailto:siscoask@gmail.com" class="btn btn-ghost">Get in touch</a>
-        </div>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow"><span class="glyph">♃</span> CLOUD SECURITY · CODE · AI · DESIGN</p>
+      <h1>Building things. Breaking things.<br><span>Securing</span> things.</h1>
+      <p class="hero-sub">I'm <strong>Sisco Ask</strong>, an aspiring Cloud Security Engineer working across code, AI and design. I ship real products, then go find the ways they'd break.</p>
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-primary">View the work</a>
+        <a href="mailto:siscoask@gmail.com" class="btn btn-ghost">Get in touch</a>
       </div>
-      <div class="hero-portrait">
-        <img src="sisco-ask.jpg" alt="Portrait of Sisco Ask">
+      <p class="status"><i></i> OPEN TO OPPORTUNITIES · NIGERIA</p>
+    </div>
+    <div class="hero-portrait"><img src="sisco-ask.jpg" alt="Portrait of Sisco Ask"></div>
+  </div>
+</section>
+
+<div class="stats wrap" style="padding:0;max-width:none">
+  <div class="stat"><b>10+</b><span>Products shipped</span></div>
+  <div class="stat"><b>30</b><span>Security labs documented</span></div>
+  <div class="stat"><b>4</b><span>Disciplines</span></div>
+  <div class="stat"><b>1</b><span>Live campus app</span></div>
+</div>
+
+<section class="section" id="about">
+  <div class="wrap rv">
+    <div class="section-head">
+      <p class="eyebrow"><span class="glyph">♃</span> PROFILE</p>
+      <h2>The short version</h2>
+      <p class="about-name">Sisco Ask — Sholuade AbdulRazaq Oluwatoyin</p>
+    </div>
+    <div class="about-body">
+      <div>
+        <p>I'm working toward a career securing cloud infrastructure — <strong>AWS, networking, Linux, and the fundamentals underneath it all</strong> — while staying hands-on as a builder. Most of what's below started as "let me see if I can actually ship this," not a class assignment.</p>
+        <p>That means my work spans further than a typical résumé bucket: a live campus app, a cryptography workbench, documented security labs, client sites and AI-assisted products. Different surfaces, same instinct — <strong>build it properly, then try to take it apart.</strong></p>
+      </div>
+      <div>
+        <div class="fact"><span>Based</span><span>Nigeria</span></div>
+        <div class="fact"><span>Focus</span><span>Cloud &amp; Security</span></div>
+        <div class="fact"><span>Also builds</span><span>Software · AI · Design</span></div>
+        <div class="fact"><span>Status</span><span>Open to opportunities</span></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ABOUT -->
-  <section class="section" id="about">
-    <div class="wrap">
-      
-      <div class="section-head">
-        <p class="eyebrow"><span class="glyph">♃</span> PROFILE</p>
-        <h2>The short version</h2>
-        <p class="about-name">Sisco Ask — Sholuade AbdulRazaq Oluwatoyin</p>
-      </div>
-      <div class="about-body">
-        <div>
-          <p>I'm working toward a career securing cloud infrastructure — <strong>AWS, networking, Linux, and the fundamentals underneath it all</strong> — while staying hands-on as a builder. Most of what's below started as "let me see if I can actually ship this," not a class assignment.</p>
-          <p>That means my work spans further than a typical résumé bucket: fintech interfaces, a cryptography workbench, documented security labs, and AI-assisted products. Different surfaces, same instinct — <strong>build it properly, then try to take it apart.</strong></p>
-        </div>
-        <div class="fact-list">
-          <div class="fact"><span>Based</span><span>Nigeria</span></div>
-          <div class="fact"><span>Focus</span><span>Cloud &amp; Security</span></div>
-          <div class="fact"><span>Also builds</span><span>Software · AI · Design</span></div>
-          <div class="fact"><span>Status</span><span>Open to opportunities</span></div>
-        </div>
-      </div>
+<section class="section" id="skills">
+  <div class="wrap rv">
+    <div class="section-head"><p class="eyebrow"><span class="glyph">♃</span> TOOLING</p><h2>What I work with</h2></div>
+    <div class="skill-groups">
+<div class="skill-card"><h3>Cloud &amp; Security</h3><div class="chip-row"><span class="chip">AWS IAM</span><span class="chip">EC2</span><span class="chip">S3</span><span class="chip">VPC</span><span class="chip">Lambda</span><span class="chip">CloudWatch</span><span class="chip">CloudTrail</span><span class="chip">CloudFormation</span><span class="chip">Least Privilege</span><span class="chip">Security+ Fundamentals</span><span class="chip">OWASP Top 10</span></div></div>
+<div class="skill-card"><h3>Security Tooling</h3><div class="chip-row"><span class="chip">Kali Linux</span><span class="chip">Wireshark</span><span class="chip">tcpdump</span><span class="chip">Hashcat</span><span class="chip">Hping</span><span class="chip">dnsenum</span><span class="chip">Reaver / Wifite</span><span class="chip">Burp Suite</span><span class="chip">WebCrypto</span><span class="chip">JWT</span><span class="chip">Cryptography</span></div></div>
+<div class="skill-card"><h3>Systems &amp; Scripting</h3><div class="chip-row"><span class="chip">Linux</span><span class="chip">Bash</span><span class="chip">Python</span><span class="chip">Networking (TCP/IP, DNS)</span><span class="chip">Virtual Machines</span><span class="chip">CLI Workflows</span></div></div>
+<div class="skill-card"><h3>Software Development</h3><div class="chip-row"><span class="chip">JavaScript / TypeScript</span><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">Tailwind CSS</span><span class="chip">HTML / CSS</span><span class="chip">PWA &amp; Service Workers</span><span class="chip">Supabase</span><span class="chip">REST APIs</span><span class="chip">LocalStorage / IndexedDB</span></div></div>
+<div class="skill-card"><h3>Platforms &amp; Workflow</h3><div class="chip-row"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Vercel</span><span class="chip">VS Code</span><span class="chip">WhatsApp Deep-Linking</span><span class="chip">Responsive Design</span><span class="chip">Offline-first</span></div></div>
+<div class="skill-card"><h3>AI &amp; Vibecoding</h3><div class="chip-row"><span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">v0</span><span class="chip">Base44</span><span class="chip">Prompt Engineering</span><span class="chip">AI-Assisted Dev</span><span class="chip">Rapid Prototyping</span><span class="chip">Agentic Workflows</span></div></div>
+<div class="skill-card"><h3>Design</h3><div class="chip-row"><span class="chip">UI / UX</span><span class="chip">Graphic Design</span><span class="chip">Visual Identity</span><span class="chip">Brand Posters &amp; Flyers</span><span class="chip">Typography</span><span class="chip">Figma</span><span class="chip">Canva</span><span class="chip">Prototyping</span></div></div>
+<div class="skill-card" style="display:flex;align-items:center;justify-content:center"><span class="mono" style="font-size:11px;color:var(--faint);letter-spacing:.12em">♃ ALWAYS LEARNING</span></div>
+</div>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head rv">
+      <p class="eyebrow"><span class="glyph">♃</span> SELECTED WORK</p>
+      <h2>Case files</h2>
+      <p class="lead">Two flagships first — the products I'd point to if you only have a minute. Everything else is below, filterable.</p>
     </div>
-  </section>
 
-  <!-- SKILLS -->
-  <section class="section" id="skills">
-    <div class="wrap">
-      
-      <div class="section-head">
-        <p class="eyebrow"><span class="glyph">♃</span> TOOLING</p>
-        <h2>What I work with</h2>
-      </div>
-      <div class="skill-groups">
-        <div class="skill-card">
-          <h3>Cloud &amp; Security</h3>
-          <div class="chip-row">
-            <span class="chip">AWS (IAM, EC2, Lambda)</span>
-            <span class="chip">CloudFormation</span>
-            <span class="chip">Linux</span>
-            <span class="chip">Networking</span>
-            <span class="chip">Cryptography</span>
-            <span class="chip">Security+ Fundamentals</span>
-          </div>
+    <div class="flagships rv">
+      <article class="flag">
+        <span class="star">★ Flagship · Live</span>
+        <div class="shot" style="--a:#2a1466;--b:#6d3df0;--ac:#d9ccff"><div class="cover"><b>Course Mate</b><small>TIMETABLE · CGPA · OFFLINE</small></div></div>
+        <div class="flag-body">
+          <h3>Course Mate</h3>
+          <p>An academic companion built for FUNAAB students — timetables, next-class countdowns, an editable personal timetable, a CGPA estimator and exam tools. Free, installable, and it works offline.</p>
+          <p class="tags">PWA · Supabase · Offline-first · Live student counter</p>
+          <div class="links"><a href="https://coursemate.pxxl.click/" target="_blank" rel="noopener">Open app →</a><a href="#graphics">See the campaign →</a></div>
         </div>
-        <div class="skill-card">
-          <h3>Software Development</h3>
-          <div class="chip-row">
-            <span class="chip">JavaScript / TypeScript</span>
-            <span class="chip">React &amp; Next.js</span>
-            <span class="chip">HTML / CSS</span>
-            <span class="chip">PWA &amp; Service Workers</span>
-            <span class="chip">Git</span>
-            <span class="chip">Vercel</span>
-          </div>
+      </article>
+      <article class="flag">
+        <span class="star">★ Flagship · Product</span>
+        <div class="shot" style="--a:#0B090B;--b:#3b1a2a;--ac:#ff7a9c"><div class="cover"><b>HurtBreak</b><small>OWN YOUR PART</small></div></div>
+        <div class="flag-body">
+          <h3>HurtBreak</h3>
+          <p>"Know what was yours. Let go of what wasn't." A reflective tool that helps you separate your actual mistakes from the other person's actions — own your part, don't carry theirs.</p>
+          <p class="tags">Installable PWA · Emotional UX · Privacy-minded</p>
+          <div class="links"><a href="https://hurt-break.pxxlspace.cv/" target="_blank" rel="noopener">Open app →</a></div>
         </div>
-        <div class="skill-card">
-          <h3>AI &amp; Vibecoding</h3>
-          <div class="chip-row">
-            <span class="chip">Prompt Engineering</span>
-            <span class="chip">AI-Assisted Dev</span>
-            <span class="chip">Rapid Prototyping</span>
-            <span class="chip">Agentic Workflows</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <h3>Design</h3>
-          <div class="chip-row">
-            <span class="chip">UI / UX</span>
-            <span class="chip">Graphic Design</span>
-            <span class="chip">Visual Identity</span>
-            <span class="chip">Prototyping</span>
-          </div>
-        </div>
-      </div>
+      </article>
     </div>
-  </section>
 
-  <!-- WORK -->
-  <section class="section" id="work">
-    <div class="wrap">
-      
-      <div class="section-head">
-        <p class="eyebrow"><span class="glyph">♃</span> SELECTED WORK</p>
-        <h2>Case files</h2>
-      </div>
-
-      <div class="track">
-        <p class="track-label"><span class="glyph">♃</span> Security &amp; Cloud</p>
-        <div class="case-list">
-          <div class="case case-static">
-            <div class="case-head">
-              <div class="case-title">Cryptell</div>
-              <a class="case-arrow-link" href="https://cryptell.vercel.app/" target="_blank" rel="noopener">OPEN →</a>
-            </div>
-            <div class="case-desc">A client-side cryptography workbench — AES-GCM, RSA-OAEP/PSS, ECDH key exchange, JWT tooling and password entropy checks, all running in-browser.</div>
-            <div class="case-tags">WEBCRYPTO · AES/RSA · KEY DERIVATION</div>
-            <details class="case-study">
-              <summary>Read the case study</summary>
-              <div class="case-study-body">
-                <div class="cs-block">
-                  <h4>The Problem</h4>
-                  <p>Most "learn cryptography" resources are either pure theory or copy-paste snippets with no visibility into what's actually happening to the data. I wanted one tool that ran real WebCrypto operations and showed the real output — so the concepts stop being abstract.</p>
-                </div>
-                <div class="cs-block">
-                  <h4>The Build</h4>
-                  <p>Built entirely on the browser's native WebCrypto API — no external crypto libraries, no backend. Covers symmetric and asymmetric encryption, hashing, HMAC, digital signatures, simulated ECDH key exchange between two parties, PBKDF2/Argon2id key derivation, JWT tooling, and in-memory file hashing/encryption. Keys and plaintext never leave the tab.</p>
-                </div>
-                <div class="cs-block">
-                  <h4>Security Decisions</h4>
-                  <p>AES-GCM is the default symmetric cipher because it bundles authentication into encryption itself — tampered ciphertext is caught automatically. Every operation generates a fresh IV, since reusing one with the same key silently breaks AES-GCM's guarantees. RSA-OAEP is capped to small payloads by design, which forces the correct pattern: RSA wraps a symmetric key, AES-GCM handles the actual data.</p>
-                </div>
-                <div class="cs-block">
-                  <h4>What It Exposes</h4>
-                  <p>Building this as a real, usable tool — not a demo — makes the constraints impossible to ignore. IV reuse, RSA's payload limits, why encoding isn't encryption: these stop being trivia and become things the tool has to actively guard against or explain.</p>
-                </div>
-                <div class="cs-block cs-full">
-                  <h4>Stack</h4>
-                  <p class="cs-stack">WebCrypto API · Vanilla JavaScript · Client-side only, no backend</p>
-                </div>
-              </div>
-            </details>
-          </div>
-          <div class="case case-static">
-            <div class="case-head">
-              <div class="case-title">30 Labs Project</div>
-              <a class="case-arrow-link" href="https://my30labsproject.vercel.app/" target="_blank" rel="noopener">OPEN →</a>
-            </div>
-            <div class="case-desc">Documented CompTIA Security+ lab work — Linux, Kali, Wireshark, tcpdump, Hashcat, DNS reconnaissance and scripting fundamentals.</div>
-            <div class="case-tags">LINUX · NETWORKING · BASH / PYTHON</div>
-            <details class="case-study">
-              <summary>Read the case study</summary>
-              <div class="case-study-body">
-                <div class="cs-block">
-                  <h4>What I Set Out To Learn</h4>
-                  <p>The practical layer underneath cloud security — networking, Linux, and offensive-security tooling — not just theory. Completed as part of a structured Cyber Security course (CompTIA Security+ track, via 101labs.net).</p>
-                </div>
-                <div class="cs-block">
-                  <h4>Labs &amp; Experiments</h4>
-                  <p>30 labs across three areas: network diagnostics (traceroute, ping, nslookup, dig, ifconfig/ipconfig, netstat, route, ARP), offensive/recon tooling (Hping, Scanless, dnsenum, Hashcat password cracking, MAC spoofing, WPS attacks via Reaver and Wifite, HTTP credential capture with Wireshark, packet capture with tcpdump), and scripting from fundamentals to advanced (Bash and Python).</p>
-                </div>
-                <div class="cs-block">
-                  <h4>Tools Used</h4>
-                  <p>A self-configured Kali Linux VM, Wireshark, tcpdump, Hashcat, Reaver, Wifite, and the native Linux/Windows networking toolset.</p>
-                </div>
-                <div class="cs-block">
-                  <h4>What I Learned</h4>
-                  <p>Seeing an attack from the tool's-eye view — capturing credentials sent over plain HTTP, cracking a weak hash with Hashcat — makes the reasoning behind security controls concrete in a way reading about them never does.</p>
-                </div>
-                <div class="cs-block cs-full">
-                  <h4>Stack</h4>
-                  <p class="cs-stack">Kali Linux · Wireshark · tcpdump · Hashcat · Bash · Python</p>
-                </div>
-              </div>
-            </details>
-          </div>
-        </div>
-      </div>
-
-      <div class="track">
-        <p class="track-label"><span class="glyph">♃</span> Software &amp; Product</p>
-        <div class="case-list">
-          <div class="case case-static">
-            <div class="case-head">
-              <div class="case-title">ElaraPay</div>
-              <a class="case-arrow-link" href="https://elarapay.vercel.app/" target="_blank" rel="noopener">OPEN →</a>
-            </div>
-            <div class="case-desc">An offline-first fintech wallet PWA — virtual cards, bill payments, savings goals and six full themes, built in vanilla JS.</div>
-            <div class="case-tags">PWA · SERVICE WORKER · FINTECH UX</div>
-            <details class="case-study">
-              <summary>Read the case study</summary>
-              <div class="case-study-body">
-                <div class="cs-block">
-                  <h4>The Idea</h4>
-                  <p>Prove I could design and build a fintech product end-to-end — not a mockup, a fully functional wallet with real interaction logic, positioned as "Wealth, Elevated."</p>
-                </div>
-                <div class="cs-block">
-                  <h4>The Build</h4>
-                  <p>A PWA, installable to the home screen. Multi-step onboarding, a tiered rewards system (Silver/Gold/Platinum), transfers, bill payments, a tap-to-flip virtual card, savings goals, and a quick-loan simulator with live repayment calculation — across six visual themes.</p>
-                </div>
-                <div class="cs-block">
-                  <h4>Offline-First Decisions</h4>
-                  <p>Every balance and transaction lives in the browser's local storage — nothing hits a server. That constraint shaped the architecture: every action had to update state instantly and persist locally instead of round-tripping to an API.</p>
-                </div>
-                <div class="cs-block">
-                  <h4>UX Decisions</h4>
-                  <p>PIN-gated transactions, hidden balance by default, hold-to-copy on the virtual card, streaks and cashback — small mechanics that make a wallet feel alive rather than static.</p>
-                </div>
-                <div class="cs-block cs-full">
-                  <h4>What I'd Improve</h4>
-                  <p>Swap local storage for a real backend — auth and a persisted ledger — to move it from a convincing simulation to a deployable product.</p>
-                </div>
-                <div class="cs-block cs-full">
-                  <h4>Stack</h4>
-                  <p class="cs-stack">PWA · Service Worker · Vanilla JavaScript · LocalStorage</p>
-                </div>
-              </div>
-            </details>
-          </div>
-          <div class="case case-static">
-            <div class="case-head">
-              <div class="case-title">SmoothLines</div>
-              <a class="case-arrow-link" href="https://linesbysisco.space-z.ai/" target="_blank" rel="noopener">OPEN →</a>
-            </div>
-            <div class="case-desc">A consumer app for discovering and rating pickup lines by category — small in scope, fully polished in execution.</div>
-            <div class="case-tags">CONSUMER APP · UX POLISH</div>
-            <details class="case-study">
-              <summary>Read the case study</summary>
-              <div class="case-study-body">
-                <div class="cs-block">
-                  <h4>The Idea</h4>
-                  <p>A small, fun consumer app — proof I can ship outside the security/fintech lane and still make it feel considered rather than thrown together.</p>
-                </div>
-                <div class="cs-block">
-                  <h4>The Build</h4>
-                  <p>Browse pickup lines by category, save favorites, rate and share — a simple loop, built with real product polish: custom app icon, installable, fully themed.</p>
-                </div>
-                <div class="cs-block cs-full">
-                  <h4>UX Decisions</h4>
-                  <p>Kept the interaction loop tight — browse, react, save — no unnecessary steps. A "fun" app dies the moment it feels like effort to use.</p>
-                </div>
-                <div class="cs-block cs-full">
-                  <h4>Stack</h4>
-                  <p class="cs-stack">Next.js · Responsive UI · PWA basics</p>
-                </div>
-              </div>
-            </details>
-          </div>
-          <div class="case case-static">
-            <div class="case-head">
-              <div class="case-title">Vybratez Entertainment</div>
-              <a class="case-arrow-link" href="https://vybratez-entertainment.vercel.app/" target="_blank" rel="noopener">OPEN →</a>
-            </div>
-            <div class="case-desc">A full booking site for a Nigeria-based MC and events business — service catalog, WhatsApp-integrated booking flow, and FAQ, built end-to-end for a real client.</div>
-            <div class="case-tags">CLIENT PROJECT · BOOKING FLOW · WHATSAPP INTEGRATION</div>
-            <details class="case-study">
-              <summary>Read the case study</summary>
-              <div class="case-study-body">
-                <div class="cs-block">
-                  <h4>The Client</h4>
-                  <p>Vybratez Entertainment — a Nigeria-based solo MC, host and hype man running events, artist promotion and sound equipment rental.</p>
-                </div>
-                <div class="cs-block">
-                  <h4>The Problem</h4>
-                  <p>A one-person business fielding bookings and questions ad hoc over DMs, with no single place to show services, credibility or availability.</p>
-                </div>
-                <div class="cs-block">
-                  <h4>The Solution</h4>
-                  <p>A full site: sharp positioning on the hero, a service catalog covering MC work, hyping, event planning, artist promotion, show organization, sound rental and shoutouts, booking cards per service, and an FAQ answering the questions clients actually ask before booking.</p>
-                </div>
-                <div class="cs-block">
-                  <h4>Booking Flow</h4>
-                  <p>Every booking path routes to WhatsApp pre-filled with context — the fastest path to a reply for a business that already runs on direct messaging, instead of a contact form that goes quiet.</p>
-                </div>
-                <div class="cs-block">
-                  <h4>Result</h4>
-                  <p>Live, deployed, and in active use — built and shipped for a real paying-client relationship, not a self-directed exercise.</p>
-                </div>
-                <div class="cs-block cs-full">
-                  <h4>Stack</h4>
-                  <p class="cs-stack">React / Next.js · WhatsApp Deep-Linking · Vercel</p>
-                </div>
-              </div>
-            </details>
-          </div>
-        </div>
-      </div>
-
-      <div class="track">
-        <p class="track-label"><span class="glyph">♃</span> AI-Assisted Builds</p>
-        <div class="case-list">
-          <div class="case case-static">
-            <div class="case-head">
-              <div class="case-title">Profilo</div>
-              <a class="case-arrow-link" href="https://profilo.base44.app" target="_blank" rel="noopener">OPEN →</a>
-            </div>
-            <div class="case-desc">An editorial-grade, AI-powered résumé builder for telling career stories with sophistication and precision.</div>
-            <div class="case-tags">AI-ASSISTED · PRODUCT DESIGN</div>
-            <details class="case-study">
-              <summary>Read the case study</summary>
-              <div class="case-study-body">
-                <div class="cs-block">
-                  <h4>The Idea</h4>
-                  <p>Résumé builders are almost universally template-generic. I wanted one that felt editorial — considered, typographic, like something a magazine would produce — not another dropdown-driven form.</p>
-                </div>
-                <div class="cs-block">
-                  <h4>What I Built</h4>
-                  <p>A builder and settings flow for composing a résumé with an editorial visual language instead of a generic corporate template.</p>
-                </div>
-                <div class="cs-block">
-                  <h4>Where AI Fits</h4>
-                  <p>Built on an AI-native app platform (Base44), which handled a lot of the scaffolding — but the product direction, the editorial positioning, and the visual and UX decisions were mine to shape and iterate on. AI as a build accelerant, not the whole idea.</p>
-                </div>
-                <div class="cs-block cs-full">
-                  <h4>Design Decisions</h4>
-                  <p>Typography-led layout choices over generic form-builder UI — the goal was for the résumé itself to look considered, not just the tool that made it.</p>
-                </div>
-                <div class="cs-block cs-full">
-                  <h4>Stack</h4>
-                  <p class="cs-stack">Base44 (AI App Platform) · Editorial UI Design</p>
-                </div>
-              </div>
-            </details>
-          </div>
-        </div>
-      </div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="on" data-f="all">All</button><button data-f="security">Security</button><button data-f="product">Products</button><button data-f="client">Client work</button><button data-f="ai">AI-built</button><button data-f="play">Experiments</button>
     </div>
-  </section>
 
-  <!-- GRAPHICS -->
-  <section class="section" id="graphics">
-    <div class="wrap">
-      
-      <div class="section-head">
-        <p class="eyebrow"><span class="glyph">♃</span> VISUAL WORK</p>
-        <h2>Design plates</h2>
-      </div>
-      <div class="plate-grid">
-        <div class="plate">
-          <div class="plate-frame"><img src="plate-saynwrld.jpg" alt="SAYNWRLD handcrafted footwear brand poster"></div>
-          <div class="plate-caption">SAYNWRLD — Footwear Brand</div>
-        </div>
-        <div class="plate">
-          <div class="plate-frame"><img src="plate-zaire.jpg" alt="Zaíré fashion brand advertisement"></div>
-          <div class="plate-caption">Zaíré — Fashion Ad</div>
-        </div>
-        <div class="plate">
-          <div class="plate-frame"><img src="plate-sisco-initiative.jpg" alt="The Sisco Initiative coming soon poster"></div>
-          <div class="plate-caption">The Sisco Initiative</div>
-        </div>
-        <div class="plate">
-          <div class="plate-frame"><img src="plate-lola.jpg" alt="Lola Beauty Bar hairstyling flyer"></div>
-          <div class="plate-caption">Lola Beauty Bar</div>
-        </div>
-        <div class="plate">
-          <div class="plate-frame"><img src="plate-cissytrish.jpg" alt="Cissytrish Emporium retail flyer"></div>
-          <div class="plate-caption">Cissytrish Emporium</div>
-        </div>
-      </div>
+    <div class="proj-grid">
+      <article class="proj" data-t="security">
+        <div class="shot" style="--a:#04140f;--b:#0b3b2c;--ac:#4cf0b0"><div class="cover"><b>Cryptell</b><small>AES · RSA · ECDH</small></div></div>
+        <div class="proj-body"><h3>Cryptell</h3>
+          <p>A client-side cryptography workbench — AES-GCM, RSA-OAEP/PSS, ECDH, JWT tooling and password entropy checks, all in-browser.</p>
+          <p class="tags">WebCrypto · AES/RSA · Key derivation</p>
+          <details><summary>Case study</summary><div class="cs">
+            <div><h4>The Problem</h4><p>Most "learn cryptography" resources are theory or copy-paste snippets. I wanted real WebCrypto operations with real output visible.</p></div>
+            <div><h4>Security Decisions</h4><p>AES-GCM by default for built-in authentication; a fresh IV every operation; RSA-OAEP capped to small payloads so RSA wraps a key and AES-GCM handles the data. Keys and plaintext never leave the tab.</p></div>
+            <div><h4>Stack</h4><p class="tags">WebCrypto API · Vanilla JS · No backend</p></div>
+          </div></details>
+          <div class="links"><a href="https://cryptell.vercel.app/" target="_blank" rel="noopener">Open →</a></div></div>
+      </article>
+
+      <article class="proj" data-t="security">
+        <div class="shot" style="--a:#060a06;--b:#14301a;--ac:#7dff8a"><div class="cover"><b>30 Labs</b><small>$ sudo learn --all</small></div></div>
+        <div class="proj-body"><h3>30 Labs Project</h3>
+          <p>Documented CompTIA Security+ lab work — Linux, Kali, Wireshark, tcpdump, Hashcat, DNS recon and scripting fundamentals.</p>
+          <p class="tags">Linux · Networking · Bash / Python</p>
+          <details><summary>Case study</summary><div class="cs">
+            <div><h4>Goal</h4><p>The practical layer under cloud security: networking, Linux and offensive tooling — via a structured Security+ track (101labs.net).</p></div>
+            <div><h4>Labs</h4><p>Network diagnostics, recon and attack tooling (Hping, dnsenum, Hashcat, Reaver, Wifite, tcpdump, Wireshark credential capture) and Bash/Python scripting, on a self-configured Kali VM.</p></div>
+            <div><h4>Learned</h4><p>Watching plain-HTTP credentials get captured or a weak hash cracked makes security controls concrete.</p></div>
+          </div></details>
+          <div class="links"><a href="https://my30labsproject.vercel.app/" target="_blank" rel="noopener">Open →</a></div></div>
+      </article>
+
+      <article class="proj" data-t="product">
+        <div class="shot" style="--a:#1a1030;--b:#5a3a14;--ac:#f2c46b"><div class="cover"><b>ElaraPay</b><small>WEALTH, ELEVATED</small></div></div>
+        <div class="proj-body"><h3>ElaraPay</h3>
+          <p>An offline-first fintech wallet PWA — virtual cards, bill payments, savings goals and six full themes, in vanilla JS.</p>
+          <p class="tags">PWA · Service Worker · Fintech UX</p>
+          <details><summary>Case study</summary><div class="cs">
+            <div><h4>The Build</h4><p>Multi-step onboarding, tiered rewards, transfers, bill pay, a tap-to-flip virtual card, savings goals and a quick-loan simulator with live repayment maths.</p></div>
+            <div><h4>Offline-first</h4><p>All state lives in local storage, so every action had to update and persist instantly instead of round-tripping an API.</p></div>
+            <div><h4>Next</h4><p>A real backend — auth and a persisted ledger — to go from convincing simulation to deployable product.</p></div>
+          </div></details>
+          <div class="links"><a href="https://elarapay.vercel.app/" target="_blank" rel="noopener">Open →</a></div></div>
+      </article>
+
+      <article class="proj" data-t="ai">
+        <div class="shot" style="--a:#04261f;--b:#0b4a3a;--ac:#e3c77a"><div class="cover"><b>ASHANBAKY</b><small>HAJJ & UMRAH</small></div></div>
+        <div class="proj-body"><h3>ASHANBAKY Hajj &amp; Umrah</h3>
+          <p>A premium pilgrimage-services site for a Nigeria-based Hajj and Umrah specialist — packages, guidance and 24/7 support positioning.</p>
+          <p class="tags">AI-built · v0 · Next.js</p>
+          <div class="links"><a href="https://v0-ashabanky.vercel.app" target="_blank" rel="noopener">Open →</a></div></div>
+      </article>
+
+      <article class="proj" data-t="ai">
+        <div class="shot" style="--a:#f1e9dc;--b:#d9c9b0;--ac:#2a1b12"><div class="cover"><b>Profilo</b><small>EDITORIAL RÉSUMÉS</small></div></div>
+        <div class="proj-body"><h3>Profilo</h3>
+          <p>An editorial-grade, AI-powered résumé builder for telling career stories with sophistication and precision.</p>
+          <p class="tags">AI-assisted · Base44 · Editorial UI</p>
+          <details><summary>Case study</summary><div class="cs">
+            <div><h4>Idea</h4><p>Résumé builders are template-generic. I wanted one that felt typographic, like a magazine page.</p></div>
+            <div><h4>Where AI fits</h4><p>Base44 handled scaffolding; product direction, editorial positioning and UX decisions were mine. AI as accelerant, not the idea.</p></div>
+          </div></details>
+          <div class="links"><a href="https://profilo.base44.app" target="_blank" rel="noopener">Open →</a></div></div>
+      </article>
+
+      <article class="proj" data-t="client">
+        <div class="shot" style="--a:#2a0a2e;--b:#c2410c;--ac:#ffd2a8"><div class="cover"><b>Vybratez</b><small>MC · HOST · HYPE</small></div></div>
+        <div class="proj-body"><h3>Vybratez Entertainment</h3>
+          <p>A full booking site for a Nigeria-based MC and events business — service catalog, WhatsApp-integrated booking and FAQ.</p>
+          <p class="tags">Client project · WhatsApp deep-links</p>
+          <details><summary>Case study</summary><div class="cs">
+            <div><h4>Problem</h4><p>A one-person business fielding bookings ad hoc over DMs, with nowhere to show services or credibility.</p></div>
+            <div><h4>Solution</h4><p>Sharp hero, a service catalog, booking cards that open WhatsApp pre-filled with context, and an FAQ for pre-booking questions. Live and in active use.</p></div>
+          </div></details>
+          <div class="links"><a href="https://vybratez-entertainment.vercel.app/" target="_blank" rel="noopener">Open →</a></div></div>
+      </article>
+
+      <article class="proj" data-t="client">
+        <div class="shot" style="--a:#0f2a14;--b:#2f6b2a;--ac:#d8f2a0"><div class="cover"><b>King's Farms</b><small>FRESH · ORGANIC</small></div></div>
+        <div class="proj-body"><h3>King's Farms &amp; Foods</h3>
+          <p>A multi-page storefront for an organic farm business — product catalog, cart, proof-of-payment upload checkout, recipes, blog and a WhatsApp handoff.</p>
+          <p class="tags">Client project · E-commerce · Dark mode</p>
+          <div class="links"><a href="https://kingsfarmsandfoods.vercel.app/" target="_blank" rel="noopener">Open →</a></div></div>
+      </article>
+
+      <article class="proj" data-t="play product">
+        <div class="shot" style="--a:#1C1610;--b:#3a4a1e;--ac:#c8e08a"><div class="cover"><b>Rot & Bloom</b><small>BURY IT. GROW IT.</small></div></div>
+        <div class="proj-body"><h3>Rot &amp; Bloom</h3>
+          <p>Bury what's weighing on you, come back later, and it will have turned into something else. Private, offline, nothing leaves the device.</p>
+          <p class="tags">PWA · Local-only data · Export / import</p>
+          <div class="links"><a href="https://rot-and-bloom.vercel.app/" target="_blank" rel="noopener">Open →</a></div></div>
+      </article>
+
+      <article class="proj" data-t="play">
+        <div class="shot" style="--a:#02090f;--b:#0a3a4a;--ac:#5ff0ff"><div class="cover"><b>Noctis</b><small>A TERRARIUM IN THE DARK</small></div></div>
+        <div class="proj-body"><h3>Noctis</h3>
+          <p>A quiet glass terrarium that grows in the dark — tap to plant a spore and watch it branch in bioluminescent colour.</p>
+          <p class="tags">Generative · Canvas · Ambient</p>
+          <div class="links"><a href="https://noctis-lemon.vercel.app/" target="_blank" rel="noopener">Open →</a></div></div>
+      </article>
+
+      <article class="proj" data-t="play product">
+        <div class="shot" style="--a:#2a0f1e;--b:#b8325f;--ac:#ffd0e0"><div class="cover"><b>SmoothLines</b><small>PICKUP LINES, RATED</small></div></div>
+        <div class="proj-body"><h3>SmoothLines</h3>
+          <p>Discover, rate and save pickup lines by category — small in scope, fully polished in execution.</p>
+          <p class="tags">Next.js · PWA basics</p>
+          <div class="links"><a href="https://linesbysisco.space-z.ai/" target="_blank" rel="noopener">Open →</a></div></div>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- CONTACT -->
-  <section class="section contact-section" id="contact">
-    <div class="wrap contact-inner">
-      
-      <p class="eyebrow"><span class="glyph">♃</span> CONTACT</p>
-      <h2>Let's talk.</h2>
-      <div class="icon-row">
-        <a class="icon-btn lg" href="https://linkedin.com/in/siscoask" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24"><path class="fill-icon" d="M4.98 3.5C4.98 4.88 3.87 6 2.49 6S0 4.88 0 3.5 1.11 1 2.49 1s2.49 1.12 2.49 2.5zM.24 8.25h4.5V23h-4.5V8.25zM8.25 8.25h4.31v2.01h.06c.6-1.13 2.07-2.33 4.26-2.33 4.55 0 5.39 3 5.39 6.9V23h-4.5v-6.75c0-1.61-.03-3.68-2.24-3.68-2.25 0-2.59 1.76-2.59 3.57V23h-4.5V8.25z"/></svg>
-        </a>
-        <a class="icon-btn lg" href="https://github.com/siscoask" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg viewBox="0 0 24 24"><path class="fill-icon" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.76 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.05.78 2.12v3.14c0 .3.21.66.79.55A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-        </a>
-        <a class="icon-btn lg" href="mailto:siscoask@gmail.com" aria-label="Email">
-          <svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 6.5 12 13l9.5-6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="icon-btn lg" href="https://wa.me/2348128197651" target="_blank" rel="noopener" aria-label="WhatsApp">
-          <svg viewBox="0 0 24 24"><path class="fill-icon" d="M17.47 14.38c-.29-.15-1.73-.85-2-.95-.27-.1-.46-.15-.66.15-.2.29-.75.94-.92 1.14-.17.19-.34.22-.63.07-.29-.15-1.22-.45-2.33-1.44-.86-.77-1.44-1.71-1.61-2-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.66-1.59-.9-2.18-.24-.57-.48-.49-.66-.5h-.56c-.19 0-.51.07-.78.36s-1.02 1-1.02 2.45 1.05 2.85 1.19 3.05c.15.19 2.06 3.15 5.01 4.41.7.3 1.24.48 1.67.62.7.22 1.34.19 1.84.12.56-.08 1.73-.7 1.97-1.39.24-.68.24-1.27.17-1.39-.07-.12-.26-.19-.55-.34zM12.02 22C6.5 22 2 17.52 2 12S6.5 2 12.02 2C17.5 2 22 6.48 22 12s-4.5 10-9.98 10z"/></svg>
-        </a>
-        <a class="icon-btn lg" href="https://x.com/siscoask" target="_blank" rel="noopener" aria-label="X">
-          <svg viewBox="0 0 24 24"><path class="fill-icon" d="M18.24 2H21.5l-7.3 8.34L22.8 22h-6.72l-5.26-6.87L4.75 22H1.48l7.8-8.92L1 2h6.88l4.76 6.3L18.24 2zm-1.18 18h1.8L7.03 3.9H5.1L17.06 20z"/></svg>
-        </a>
-      </div>
+<section class="section" id="graphics">
+  <div class="wrap">
+    <div class="section-head rv"><p class="eyebrow"><span class="glyph">♃</span> VISUAL WORK</p><h2>Design plates</h2><p class="lead">Brand posters and flyers for real businesses, plus the launch campaign for Course Mate. Tap any plate to enlarge.</p></div>
+
+    <p class="subhead">Brand &amp; retail</p>
+    <div class="plate-grid">
+      <button class="plate"><div class="plate-frame"><img src="plate-saynwrld.jpg" alt="SAYNWRLD handcrafted footwear brand poster"></div><div class="plate-caption">SAYNWRLD — Footwear Brand</div></button>
+      <button class="plate"><div class="plate-frame"><img src="plate-zaire.jpg" alt="Zaíré fashion brand advertisement"></div><div class="plate-caption">Zaíré — Fashion Ad</div></button>
+      <button class="plate"><div class="plate-frame"><img src="plate-sisco-initiative.jpg" alt="The Sisco Initiative coming soon poster"></div><div class="plate-caption">The Sisco Initiative</div></button>
+      <button class="plate"><div class="plate-frame"><img src="plate-lola.jpg" alt="Lola Beauty Bar hairstyling flyer"></div><div class="plate-caption">Lola Beauty Bar</div></button>
+      <button class="plate"><div class="plate-frame"><img src="plate-cissytrish.jpg" alt="Cissytrish Emporium retail flyer"></div><div class="plate-caption">Cissytrish — Valentine Collaboration</div></button>
+      <button class="plate"><div class="plate-frame"><img src="plate-omega.jpg" alt="Omega Beddings poster"></div><div class="plate-caption">Omega Beddings</div></button>
+      <button class="plate"><div class="plate-frame"><img src="plate-lollybelle.jpg" alt="Lolly Belle Essentials poster"></div><div class="plate-caption">Lolly Belle Essentials</div></button>
+      <button class="plate"><div class="plate-frame"><img src="plate-olaomoola.jpg" alt="Ola Omo Ola phone repair flyer"></div><div class="plate-caption">Ola Omo Ola — Phone Repair</div></button>
     </div>
-  </section>
 
+    <p class="subhead">Campaign — Course Mate</p>
+    <div class="plate-grid">
+      <button class="plate campaign"><div class="plate-frame"><img src="plate-coursemate-banner.jpg" alt="Course Mate FUNAAB banner"></div><div class="plate-caption">Course Mate × FUNAAB — Launch banner</div></button>
+      <button class="plate"><div class="plate-frame"><img src="plate-coursemate-live.jpg" alt="Course Mate Now Live poster"></div><div class="plate-caption">Course Mate — Now Live</div></button>
+      <button class="plate"><div class="plate-frame"><img src="plate-coursemate-v3.jpg" alt="Course Mate v3 edit timetable poster"></div><div class="plate-caption">Course Mate — v3 Timetable Editing</div></button>
+    </div>
+  </div>
+</section>
+
+<section class="section contact-section" id="contact">
+  <div class="wrap rv">
+    <p class="eyebrow"><span class="glyph">♃</span> CONTACT</p>
+    <h2 style="margin-top:14px">Let's talk.</h2>
+    <div class="icon-row">
+      <a class="icon-btn lg" href="https://linkedin.com/in/siscoask" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path class="fill-icon" d="M4.98 3.5C4.98 4.88 3.87 6 2.49 6S0 4.88 0 3.5 1.11 1 2.49 1s2.49 1.12 2.49 2.5zM.24 8.25h4.5V23h-4.5V8.25zM8.25 8.25h4.31v2.01h.06c.6-1.13 2.07-2.33 4.26-2.33 4.55 0 5.39 3 5.39 6.9V23h-4.5v-6.75c0-1.61-.03-3.68-2.24-3.68-2.25 0-2.59 1.76-2.59 3.57V23h-4.5V8.25z"/></svg></a>
+      <a class="icon-btn lg" href="https://github.com/siscoask" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path class="fill-icon" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.76 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.05.78 2.12v3.14c0 .3.21.66.79.55A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg></a>
+      <a class="icon-btn lg" href="mailto:siscoask@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 6.5 12 13l9.5-6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="icon-btn lg" href="https://wa.me/2348128197651" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path class="fill-icon" d="M17.47 14.38c-.29-.15-1.73-.85-2-.95-.27-.1-.46-.15-.66.15-.2.29-.75.94-.92 1.14-.17.19-.34.22-.63.07-.29-.15-1.22-.45-2.33-1.44-.86-.77-1.44-1.71-1.61-2-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.66-1.59-.9-2.18-.24-.57-.48-.49-.66-.5h-.56c-.19 0-.51.07-.78.36s-1.02 1-1.02 2.45 1.05 2.85 1.19 3.05c.15.19 2.06 3.15 5.01 4.41.7.3 1.24.48 1.67.62.7.22 1.34.19 1.84.12.56-.08 1.73-.7 1.97-1.39.24-.68.24-1.27.17-1.39-.07-.12-.26-.19-.55-.34zM12.02 22C6.5 22 2 17.52 2 12S6.5 2 12.02 2C17.5 2 22 6.48 22 12s-4.5 10-9.98 10z"/></svg></a>
+      <a class="icon-btn lg" href="https://x.com/siscoask" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path class="fill-icon" d="M18.24 2H21.5l-7.3 8.34L22.8 22h-6.72l-5.26-6.87L4.75 22H1.48l7.8-8.92L1 2h6.88l4.76 6.3L18.24 2zm-1.18 18h1.8L7.03 3.9H5.1L17.06 20z"/></svg></a>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer class="wrap">
-  <span>&copy; 2026 SISCO ASK</span>
-  <span class="glyph">♃ NEW CASES OPEN ON REQUEST</span>
-</footer>
+<footer class="wrap"><span>&copy; 2026 SISCO ASK</span><span class="glyph">♃ NEW CASES OPEN ON REQUEST</span></footer>
 
+<div id="lb" role="dialog" aria-label="Enlarged design"><img alt=""><span></span></div>
+
+<script>
+// scroll progress
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+// reveal
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// active nav
+const links=[...document.querySelectorAll('.nav-links a')];
+const so=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
+// filters
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.proj').forEach(p=>p.classList.toggle('hide',b.dataset.f!=='all'&&!p.dataset.t.split(' ').includes(b.dataset.f)));
+});
+// lightbox
+const lb=document.getElementById('lb'),li=lb.querySelector('img'),lc=lb.querySelector('span');
+document.querySelectorAll('.plate').forEach(p=>p.onclick=()=>{const im=p.querySelector('img');li.src=im.src;li.alt=im.alt;lc.textContent=p.querySelector('.plate-caption').textContent;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+</script>
 </body>
 </html>
