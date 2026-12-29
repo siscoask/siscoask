@@ -110,6 +110,23 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(8,7,11,.82);backdrop
 .links a{font:12px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--violet);text-decoration:none}
 .links a:hover{color:var(--violet-hi)}
 
+/* sentry + a1 */
+.sentry{display:grid;margin-bottom:20px;border-color:var(--violet)}
+@media(min-width:860px){.sentry{grid-template-columns:1fr 1.15fr}}
+.stego{background:linear-gradient(135deg,#04140f,#14102a);padding:64px 24px 28px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pic{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:radial-gradient(circle at 70% 28%,#f2c46b 0 9%,transparent 10%),linear-gradient(165deg,transparent 58%,#14301a 59%),linear-gradient(#2a1466,#8b5fc4)}
+.stego small{display:block;margin-top:8px;font:10.5px 'JetBrains Mono',monospace;color:var(--muted)}
+.stego code{font:11px 'JetBrains Mono',monospace;color:#4cf0b0;overflow-wrap:anywhere}
+.sentry h3{font-size:2rem}.sentry ul{padding-left:18px;color:var(--muted);font-size:.88rem}
+.sentry summary{cursor:pointer;font:11px 'JetBrains Mono',monospace;text-transform:uppercase;color:var(--violet)}
+.sentry .cs{margin-top:10px;display:grid;gap:10px;color:var(--muted)}
+.a1-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.a1{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:10px;padding:18px}
+.a1:hover{border-color:var(--violet)}
+.a1 b{display:block;font:700 1.15rem 'Hanken Grotesk',sans-serif}
+.a1 p{color:var(--muted);font-size:.85rem;margin-top:6px}
+
 /* filter + grid */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:44px 0 20px}
 .filters button{font:11.5px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--muted);border:1px solid var(--line);padding:8px 14px;border-radius:20px;cursor:pointer;transition:.2s}
@@ -169,7 +186,7 @@ footer{padding:26px 0 40px;font:10.5px 'JetBrains Mono',monospace;letter-spacing
   <div class="nav-inner">
     <a href="#top" class="nav-mark"><span class="glyph">♃</span> SISCO ASK</a>
     <nav class="nav-links">
-      <a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#graphics">Design</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#a1">A1</a><a href="#graphics">Design</a><a href="#contact">Contact</a>
     </nav>
     <div class="nav-icons">
       <a class="icon-btn" href="https://github.com/siscoask" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path class="fill-icon" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.76 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.05.78 2.12v3.14c0 .3.21.66.79.55A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg></a>
@@ -246,8 +263,28 @@ footer{padding:26px 0 40px;font:10.5px 'JetBrains Mono',monospace;letter-spacing
     <div class="section-head rv">
       <p class="eyebrow"><span class="glyph">♃</span> SELECTED WORK</p>
       <h2>Case files</h2>
-      <p class="lead">Two flagships first — the products I'd point to if you only have a minute. Everything else is below, filterable.</p>
+      <p class="lead">Three flagships first — the products I'd point to if you only have a minute. Everything else is below, filterable.</p>
     </div>
+
+    <article class="flag sentry rv">
+      <span class="star">★ Flagship · Cloud Security</span>
+      <div class="stego">
+        <div class="pair"><div><div class="pic"></div><small>Just a picture</small></div><div><div class="pic"></div><small>Holding a secret</small></div></div>
+        <code>message + files → AES-256-GCM → least significant bits → PNG</code>
+      </div>
+      <div class="flag-body">
+        <h3>Sentry</h3>
+        <p><strong>Find the signal. Hide the signal.</strong> A security utility suite in your browser: flag over-broad AWS access, surface risky CloudTrail events, see what your files give away and hide encrypted data inside ordinary-looking pictures.</p>
+        <p class="tags">AWS IAM · CloudTrail · AES-256-GCM · Steganography · Client-side</p>
+        <details><summary>Case study</summary><div class="cs">
+          <div><h4>Spotlight: steganography</h4><p>Choose a photo, add a message or files, set a password and download. Contents and file names are encrypted with AES-256-GCM (PBKDF2, 150,000 rounds), then written into the image’s least significant bits.</p></div>
+          <div><h4>Honest limits</h4><p>Steganalysis can still tell something is there. Encryption protects the content, not the fact that it exists.</p></div>
+          <div><h4>The suite</h4><ul><li>IAM and S3 policy analyser, CloudTrail triage</li><li>Password strength and breach check, security header grading</li><li>File inspector for location, camera details and hidden extra data</li><li>CIDR calculator and indicator-of-compromise extractor</li></ul></div>
+          <div><h4>Privacy</h4><p>Files and pasted text are processed in your browser. The breach check sends only 5 characters of a SHA-1 hash, never the password.</p></div>
+        </div></details>
+        <div class="links"><a href="https://sentry-securitysuite.vercel.app/" target="_blank" rel="noopener">Open Sentry →</a></div>
+      </div>
+    </article>
 
     <div class="flagships rv">
       <article class="flag">
@@ -277,6 +314,22 @@ footer{padding:26px 0 40px;font:10.5px 'JetBrains Mono',monospace;letter-spacing
     </div>
 
     <div class="proj-grid">
+      <article class="proj" data-t="client">
+        <div class="shot" style="--a:#14110d;--b:#5a4320;--ac:#f2c46b"><div class="cover"><b>AutoLords</b><small>THE GEAR MASTER</small></div></div>
+        <div class="proj-body"><h3>AutoLords</h3>
+          <p>A site for Engr. Jidey, a gear and transmission specialist, with an interactive planetary gear, work case studies and WhatsApp job booking.</p>
+          <p class="tags">Client project · Interactive · WhatsApp booking</p>
+          <div class="links"><a href="https://autolords.vercel.app/" target="_blank" rel="noopener">Open →</a></div></div>
+      </article>
+
+      <article class="proj" data-t="play product">
+        <div class="shot" style="--a:#2b1d14;--b:#8a5a30;--ac:#fbf7f0"><div class="cover"><b>X &amp; O</b><small>TABLETOP 3D</small></div></div>
+        <div class="proj-body"><h3>X &amp; O India</h3>
+          <p>Tic-Tac-Toe reimagined as a 3D tabletop game, with four worlds, special moves, smart bots, pass-and-play and live online rooms.</p>
+          <p class="tags">3D · Game · Online multiplayer</p>
+          <div class="links"><a href="https://x-and-o.ai.studio" target="_blank" rel="noopener">Open →</a></div></div>
+      </article>
+
       <article class="proj" data-t="security">
         <div class="shot" style="--a:#04140f;--b:#0b3b2c;--ac:#4cf0b0"><div class="cover"><b>Cryptell</b><small>AES · RSA · ECDH</small></div></div>
         <div class="proj-body"><h3>Cryptell</h3>
@@ -383,6 +436,13 @@ footer{padding:26px 0 40px;font:10.5px 'JetBrains Mono',monospace;letter-spacing
   </div>
 </section>
 
+<section class="section" id="a1">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow"><span class="glyph">♃</span> A1 SERIES</p><h2>Study apps, one per course</h2><p class="lead">Practice apps for 100-level courses, with topic drills and progress tracking. More on the way.</p></div>
+    <div class="a1-grid" id="a1-grid"></div>
+  </div>
+</section>
+
 <section class="section" id="graphics">
   <div class="wrap">
     <div class="section-head rv"><p class="eyebrow"><span class="glyph">♃</span> VISUAL WORK</p><h2>Design plates</h2><p class="lead">Brand posters and flyers for real businesses, plus the launch campaign for Course Mate. Tap any plate to enlarge.</p></div>
@@ -391,19 +451,31 @@ footer{padding:26px 0 40px;font:10.5px 'JetBrains Mono',monospace;letter-spacing
     <div class="plate-grid">
       <button class="plate"><div class="plate-frame"><img src="plate-saynwrld.jpg" alt="SAYNWRLD handcrafted footwear brand poster"></div><div class="plate-caption">SAYNWRLD — Footwear Brand</div></button>
       <button class="plate"><div class="plate-frame"><img src="plate-zaire.jpg" alt="Zaíré fashion brand advertisement"></div><div class="plate-caption">Zaíré — Fashion Ad</div></button>
-      <button class="plate"><div class="plate-frame"><img src="plate-sisco-initiative.jpg" alt="The Sisco Initiative coming soon poster"></div><div class="plate-caption">The Sisco Initiative</div></button>
       <button class="plate"><div class="plate-frame"><img src="plate-lola.jpg" alt="Lola Beauty Bar hairstyling flyer"></div><div class="plate-caption">Lola Beauty Bar</div></button>
       <button class="plate"><div class="plate-frame"><img src="plate-cissytrish.jpg" alt="Cissytrish Emporium retail flyer"></div><div class="plate-caption">Cissytrish — Valentine Collaboration</div></button>
+      <button class="plate"><div class="plate-frame"><img src="plate-cissytrish-bestsellers.jpg" alt="Cissytrish — Best Sellers" loading="lazy"></div><div class="plate-caption">Cissytrish — Best Sellers</div></button>
       <button class="plate"><div class="plate-frame"><img src="plate-omega.jpg" alt="Omega Beddings poster"></div><div class="plate-caption">Omega Beddings</div></button>
       <button class="plate"><div class="plate-frame"><img src="plate-lollybelle.jpg" alt="Lolly Belle Essentials poster"></div><div class="plate-caption">Lolly Belle Essentials</div></button>
       <button class="plate"><div class="plate-frame"><img src="plate-olaomoola.jpg" alt="Ola Omo Ola phone repair flyer"></div><div class="plate-caption">Ola Omo Ola — Phone Repair</div></button>
     </div>
+
+    <p class="subhead">The Sisco Initiative</p>
+    <div class="plate-grid">
+      <button class="plate campaign"><div class="plate-frame"><img src="plate-sisco-banner.jpg" alt="The Sisco Initiative — Banner" loading="lazy"></div><div class="plate-caption">The Sisco Initiative — Banner</div></button>
+      <button class="plate"><div class="plate-frame"><img src="plate-sisco-initiative.jpg" alt="The Sisco Initiative coming soon poster"></div><div class="plate-caption">The Sisco Initiative</div></button>
+      <button class="plate"><div class="plate-frame"><img src="plate-sisco-ai-weekend.jpg" alt="The Sisco Initiative — AI Weekend Teaser" loading="lazy"></div><div class="plate-caption">The Sisco Initiative — AI Weekend Teaser</div></button>
+      <button class="plate"><div class="plate-frame"><img src="plate-sisco-christmas.jpg" alt="The Sisco Initiative — Merry Christmas" loading="lazy"></div><div class="plate-caption">The Sisco Initiative — Merry Christmas</div></button>
+      </div>
 
     <p class="subhead">Campaign — Course Mate</p>
     <div class="plate-grid">
       <button class="plate campaign"><div class="plate-frame"><img src="plate-coursemate-banner.jpg" alt="Course Mate FUNAAB banner"></div><div class="plate-caption">Course Mate × FUNAAB — Launch banner</div></button>
       <button class="plate"><div class="plate-frame"><img src="plate-coursemate-live.jpg" alt="Course Mate Now Live poster"></div><div class="plate-caption">Course Mate — Now Live</div></button>
       <button class="plate"><div class="plate-frame"><img src="plate-coursemate-v3.jpg" alt="Course Mate v3 edit timetable poster"></div><div class="plate-caption">Course Mate — v3 Timetable Editing</div></button>
+      <button class="plate"><div class="plate-frame"><img src="plate-coursemate-cgpa.jpg" alt="Course Mate — CGPA Estimator" loading="lazy"></div><div class="plate-caption">Course Mate — CGPA Estimator</div></button>
+      <button class="plate"><div class="plate-frame"><img src="plate-coursemate-venue.jpg" alt="Course Mate — Venues &amp; Schedule" loading="lazy"></div><div class="plate-caption">Course Mate — Venues &amp; Schedule</div></button>
+      <button class="plate"><div class="plate-frame"><img src="plate-coursemate-boxingday.jpg" alt="Course Mate — Boxing Day" loading="lazy"></div><div class="plate-caption">Course Mate — Boxing Day</div></button>
+      
     </div>
   </div>
 </section>
@@ -428,6 +500,19 @@ footer{padding:26px 0 40px;font:10.5px 'JetBrains Mono',monospace;letter-spacing
 <div id="lb" role="dialog" aria-label="Enlarged design"><img alt=""><span></span></div>
 
 <script>
+// A1 series: to add a course, add one line: [code, subdomain, colour, bio]
+[
+['MTS 101','mts101','#4a6fd0','Practice questions by topic, mock tests and progress tracking.'],
+['GST 111','gst111','#3b5bdb','Practice, topic drills, mock tests and notes.'],
+['BIO 101','bio101','#2f9e5b','Practice questions by topic, mock tests and progress tracking.'],
+['PHY 101','phy101','#22a6a6','Practice, mock tests and a formula sheet.'],
+['COS 101','cos101','#7fd1b9','Practice, topic notes, mock tests and progress tracking.'],
+['CYB 113','cyb113','#8b5fc4','Human Factor in Cyber Security: questions, scenarios and flashcards, offline.'],
+['ENT 101','ent-101','#c77dff','Entrepreneurial Studies practice with notes and a glossary, offline.'],
+['STA 111','sta111','#9b6bd6','Practice questions by topic, mock tests and progress tracking.']
+].forEach(([c,s,col,bio])=>document.getElementById('a1-grid').insertAdjacentHTML('beforeend',
+`<a class="a1" style="--c:${col}" href="https://${s}-a1.pxxl.email/" target="_blank" rel="noopener"><b>${c} — A1</b><p>${bio}</p></a>`));
+
 // scroll progress
 const bar=document.getElementById('bar');
 addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
